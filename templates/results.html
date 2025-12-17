@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Results</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #8e44ad, #c0392b);
+            color: #fff;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            animation: slideIn 1s ease-out;
+        }
+
+        .result {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 2rem;
+            display: inline-block;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            animation: bounceIn 1.5s ease;
+        }
+
+        p {
+            font-size: 1.2rem;
+            margin: 1rem 0;
+        }
+
+        button {
+            margin-top: 1rem;
+            padding: 0.5rem 2rem;
+            border-radius: 5px;
+            border: none;
+            font-size: 1rem;
+            background: #8e44ad;
+            color: #fff;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            50% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <h1>Prediction Results</h1>
+    <div class="result">
+        <p><strong>Predicted Class:</strong> Proliferative Diabetic Retinopathy</p>
+        <p><strong>Description:</strong> This is an advanced stage of diabetic retinopathy where abnormal blood vessels grow on the retina, potentially causing severe vision loss or blindness.</p>
+    </div>
+    <button onclick="window.history.back()">Go Back</button>
+</body>
+</html>

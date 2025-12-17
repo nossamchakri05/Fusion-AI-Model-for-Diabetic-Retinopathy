@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diabetic Retinopathy</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #50f5ad, #00f2fe);
+            color: #fff;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            animation: fadeIn 2s ease;
+        }
+
+        form {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 2rem;
+            display: inline-block;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            animation: zoomIn 1s ease;
+        }
+
+        label {
+            font-size: 1.2rem;
+            margin: 1rem 0;
+            display: block;
+        }
+
+        input[type="file"],
+        input[type="number"],
+        button {
+            margin: 1rem 0;
+            padding: 0.5rem;
+            border-radius: 5px;
+            border: none;
+            font-size: 1rem;
+            width: 80%;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        input[type="file"] {
+            background: #fff;
+            color: #000;
+        }
+
+        input[type="number"] {
+            background: #fff;
+            color: #000;
+        }
+
+        button {
+            background: #4facfe;
+            color: #fff;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <h1>Diabetic Retinopathy</h1>
+    <form id="retinopathyForm">
+        <label for="image">Upload Retina Image:</label>
+        <input type="file" id="image" name="image" accept="image/*" required>
+
+        <label for="hba1c">Enter HbA1c Level:</label>
+        <input type="number" id="hba1c" name="hba1c" step="0.1" min="0" max="20" required>
+
+        <button type="button" onclick="submitForm()">Submit</button>
+    </form>
+
+    <script>
+        function submitForm() {
+            const fileInput = document.getElementById('image');
+            const hba1cInput = document.getElementById('hba1c');
+            const file = fileInput.files[0];
+            const hba1cLevel = hba1cInput.value;
+
+            if (!file) {
+                alert("Please upload an image before submitting.");
+                return;
+            }
+
+            if (!hba1cLevel || hba1cLevel < 0 || hba1cLevel > 20) {
+                alert("Please enter a valid HbA1c level.");
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const base64Image = e.target.result.split(',')[1]; // Extract Base64 portion
+                const data = {
+                    image: base64Image,
+                    hba1c: hba1cLevel
+                };
+
+                // Sending the Base64 image and HbA1c level to /results
+                fetch('/results', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data),
+                })
+                .then(response => {
+                    if (response.ok) {
+                        window.location.href = '/results'; // Redirect to results page
+                    } else {
+                        alert('Failed to process the data. Please try again.');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('An error occurred while submitting the form.');
+                });
+            };
+            reader.readAsDataURL(file);
+        }
+    </script>
+</body>
+</html>
