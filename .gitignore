@@ -1,6 +1,7 @@
 # Model weights and large binary files
-*.h5
-*.pkl
+# Tracked with Git LFS - see .gitattributes
+# *.h5
+# *.pkl
 *.weights
 *.pth
 *.onnx
